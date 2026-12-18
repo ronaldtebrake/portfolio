@@ -21,17 +21,8 @@ const getFallbackImage = (category: string) => {
 <div class="w-full lg:w-1/2 px-4 sm:pb-4">
   <a class="group block" href={url}>
     <div class="relative mb-6 rounded-4xl overflow-hidden">
-      {heroImage ? (
-        <>
-          <Image src={heroImage} alt="" class="block w-full h-72 object-cover" />
-          <div class:list={['absolute left-0 top-0 h-full w-full group-hover:bg-opacity-10 group-hover:bg-black']}></div>
-        </>
-      ) : (
-        <>
-          <Image src={getFallbackImage(category)} alt="" class="block w-full h-72 object-cover" />
-          <div class:list={['absolute left-0 top-0 h-full w-full group-hover:bg-opacity-10 group-hover:bg-black']}></div>
-        </>
-      )}
+      <Image src={heroImage ?? getFallbackImage(category)} alt="" class="block w-full h-72 object-cover" />
+      <div class="absolute inset-0 group-hover:bg-black/10"></div>
     </div>
     <div class="grid gap-1 grid-cols-4 text-sm mb-3">
       <time datetime={pubDate} class="flex-auto min-w-[60px]">

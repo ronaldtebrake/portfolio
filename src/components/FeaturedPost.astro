@@ -29,7 +29,7 @@ const getFallbackImage = (category: string) => {
             ) : (
                 <div class="group flex flex-col mb-5 overflow-hidden rounded-xl relative">
                     <Image src={getFallbackImage(category)} class="transform" alt="" />
-                    <div class:list={['absolute left-0 top-0 h-full w-full group-hover:bg-opacity-10 group-hover:bg-black']}></div>
+                    <div class="absolute inset-0 group-hover:bg-black/10"></div>
                 </div>
             )}
             <div class="grid gap-1 grid-cols-4 text-sm mb-3">
@@ -52,8 +52,7 @@ const getFallbackImage = (category: string) => {
     }
 
     @keyframes z-axis-animation {
-        0%   {transform: rotateZ(25deg)}
-        50%  {transform: rotateZ(0deg)}
-        100% {transform: rotateZ(25deg)}
+        0%, 100% { rotate: 25deg; }
+        50% { rotate: 0deg; }
     }
 </style>
