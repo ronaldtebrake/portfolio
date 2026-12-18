@@ -26,6 +26,9 @@ const { title, description, ogImage, permalink, current, noIndex, jsonLd } = Ast
 
   <head>
     <BaseHead title={title} description={description} ogImage={ogImage} noIndex={noIndex} jsonLd={jsonLd} />
+    {import.meta.env.PROD && (
+      <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="8ee5364d-c7c7-4b1d-b50a-fc4e0a6af6d5"></script>
+    )}
   </head>
   <body class="h-full dark:text-coolGray-50 text-primary-950 dark:stroke-white stroke-black text-body font-body">
       <Header current={current} />
@@ -35,9 +38,5 @@ const { title, description, ogImage, permalink, current, noIndex, jsonLd } = Ast
       </main>
 
       <Footer />
-
-      <!-- 100% privacy-first analytics -->
-      <script async defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
-      <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
   </body>
 </html>

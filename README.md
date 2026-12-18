@@ -30,7 +30,7 @@ The npm overrides in `package.json` keep the CSS parsers and Workbox's file matc
 * https://aidankinzett.com/blog/astro-open-graph-image/
 
 ### Analytics:
-* [Simple Analytics](https://www.simpleanalytics.com/?referral=wubuq)
+* [Umami](https://umami.is/)
 
 ### Newsletter:
 * [Kit](https://kit.com/)
