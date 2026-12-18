@@ -9,6 +9,11 @@ Lovely to see you're checking out my repo, I couldn't have done it without the f
 * [Astro](https://astro.build/)
 * [Tailwind](https://tailwindcss.com/)
 
+## Local development
+
+Use Node.js 22.23.4 or newer. Run `npm ci` to install the versions in `package-lock.json`, then `npm run dev` to start Astro. To check a production build, run `npm run build` followed by `npm run preview`.
+
+The npm overrides in `package.json` keep the CSS parsers and Workbox's file matcher on patched versions. Recheck them when updating Tailwind Typography, SVGO or Workbox.
 
 ## Credits because it's build with code or inspiration from:
 
@@ -20,7 +25,6 @@ Lovely to see you're checking out my repo, I couldn't have done it without the f
 
 ### Progressive web app:
 * https://github.com/tatethurston/astrojs-service-worker#readme
-* https://github.com/alextim/astro-lib/tree/main/packages/astro-webmanifest#readme
 
 ### Open Graph images:
 * https://aidankinzett.com/blog/astro-open-graph-image/

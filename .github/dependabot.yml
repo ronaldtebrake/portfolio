@@ -8,8 +8,6 @@ updates:
       day: "monday"
       time: "09:00"
     open-pull-requests-limit: 10
-    reviewers:
-      - "ronaldtebrake"
     labels:
       - "dependencies"
       - "automated"
@@ -27,15 +25,7 @@ updates:
           - "patch"
     # Allow major version updates but create separate PRs
     versioning-strategy: increase
-    # Ignore major version updates for specific packages that might need manual review
-    ignore:
-      # You can add packages here that you want to manually review major updates for
-      # Example:
-      # - dependency-name: "astro"
-      #   update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "chore"
       prefix-development: "chore"
       include: "scope"
-
-

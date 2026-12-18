@@ -6,8 +6,6 @@ import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import serviceWorker from "astrojs-service-worker";
-import robotsTxt from "astro-robots-txt";
-import webmanifest from "astro-webmanifest";
 import mermaid from 'astro-mermaid';
 import { rehypeBlogImages } from './src/plugins/rehype-blog-images.js';
 import playformCompress from "@playform/compress";
@@ -91,32 +89,7 @@ export default defineConfig({
         return item;
       },
     }),
-    robotsTxt({
-      sitemap: 'https://www.ronaldtebrake.nl/sitemap.xml',
-      policy: [
-        {
-          userAgent: '*',
-          allow: '/',
-          disallow: ['/llms/', '/llms.txt', '/llms-full.md', '/og/'],
-        },
-      ],
-    }),
     serviceWorker(),
-    webmanifest({
-      name: 'Blog by Ronald te Brake',
-      icon: {
-        "src": "src/images/maskable-icon.png",
-        "sizes": "196x196",
-        "type": "image/png",
-        "purpose": "maskable"
-      },
-      short_name: 'Blog by Ronald',
-      description: 'People, process and product development by Ronald te Brake',
-      start_url: '/',
-      theme_color: '#F7F7F7',
-      background_color: '#F7F7F7',
-      display: 'standalone',
-    }),
     mermaid({
       theme: 'forest',
       autoTheme: true

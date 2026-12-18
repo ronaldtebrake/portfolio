@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /llms/
+Disallow: /llms.txt
+Disallow: /llms-full.md
+Disallow: /og/
+Allow: /
+Sitemap: https://www.ronaldtebrake.nl/sitemap.xml
