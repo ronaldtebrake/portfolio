@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
 import serviceWorker from "astrojs-service-worker";
 import mermaid from 'astro-mermaid';
 import { rehypeBlogImages } from './src/plugins/rehype-blog-images.js';
@@ -63,6 +64,9 @@ export default defineConfig({
   site: 'https://www.ronaldtebrake.nl/',
   trailingSlash: 'always',
   compressHTML: true,
+  vite: {
+    plugins: [tailwindcss()],
+  },
   image: {
     service: {
       entrypoint: 'astro/assets/services/sharp',

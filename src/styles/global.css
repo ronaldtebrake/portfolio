@@ -1,6 +1,21 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Use the config's content paths so only site sources generate utilities. */
+@import "tailwindcss" source(none);
+@config "../../tailwind.config.cjs";
+
+/* Preserve the v3 defaults that changed in Preflight. */
+@layer base {
+  *, ::before, ::after, ::backdrop, ::file-selector-button {
+    @apply border-primary-200;
+  }
+
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  code {
+    font-family: monospace;
+  }
+}
 
 /* General Sans */
 @font-face {
@@ -51,10 +66,6 @@
   font-weight: 700;
   font-display: swap;
   font-style: normal;
-}
-
-code {
-  font-family: monospace;
 }
 
 /* Wide breakout for interactive embeds inside narrow blog prose */

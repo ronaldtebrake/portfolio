@@ -1,13 +1,55 @@
-/** @type {import('tailwindcss').Config} */
 const plugin = require("tailwindcss/plugin")
-const colors = require('tailwindcss/colors')
+// Keep the site's original gray scale for both utilities and article typography.
+const gray = {
+    50: '#f9fafb',
+    100: '#f3f4f6',
+    200: '#e5e7eb',
+    300: '#d1d5db',
+    400: '#9ca3af',
+    500: '#6b7280',
+    600: '#4b5563',
+    700: '#374151',
+    800: '#1f2937',
+    900: '#111827',
+    950: '#030712',
+}
 
+/** @type {import('tailwindcss').Config} */
 module.exports = {
 	darkMode: 'class',
 	content: [
 		'./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}',
 	],
 	theme: {
+        extend: {
+            typography: {
+                DEFAULT: {
+                    css: {
+                        '--tw-prose-body': gray[700],
+                        '--tw-prose-headings': gray[900],
+                        '--tw-prose-lead': gray[600],
+                        '--tw-prose-links': gray[900],
+                        '--tw-prose-bold': gray[900],
+                        '--tw-prose-counters': gray[500],
+                        '--tw-prose-bullets': gray[300],
+                        '--tw-prose-hr': gray[200],
+                        '--tw-prose-quotes': gray[900],
+                        '--tw-prose-quote-borders': gray[200],
+                        '--tw-prose-captions': gray[500],
+                        '--tw-prose-kbd': gray[900],
+                        '--tw-prose-kbd-shadows': gray[900] + '1a',
+                        '--tw-prose-code': gray[900],
+                        '--tw-prose-pre-code': gray[200],
+                        '--tw-prose-pre-bg': gray[800],
+                        '--tw-prose-th-borders': gray[300],
+                        '--tw-prose-td-borders': gray[200],
+                        // Keep v3 table spacing and the sr-only margin on footnote headings.
+                        'thead th': { paddingTop: '1px' },
+                        '.sr-only': { margin: '-1px' },
+                    },
+                },
+            },
+        },
 		screens: {
             xs: '480px',
             sm: '640px',
@@ -27,19 +69,8 @@ module.exports = {
             current: 'currentColor',
             transparent: 'transparent',
             white: '#ffffff',
-            primary: colors.gray,
-            gray: {
-                50: '#f9fafb',
-                100: '#f3f4f6',
-                200: '#e5e7eb',
-                300: '#d1d5db',
-                400: '#9ca3af',
-                500: '#6b7280',
-                600: '#4b5563',
-                700: '#374151',
-                800: '#1f2937',
-                900: '#111827',
-            },
+            primary: gray,
+            gray,
 
             coolGray: {
                 50: '#F7F7F7',
@@ -494,10 +525,9 @@ module.exports = {
             full: '100%',
             screen: '100vh',
         }),
-        inset: (theme, { negative }) => ({
+        inset: (theme) => ({
             auto: 'auto',
             ...theme('spacing'),
-            ...negative(theme('spacing')),
             '1/2': '50%',
             '1/3': '33.333333%',
             '2/3': '66.666667%',
@@ -594,10 +624,9 @@ module.exports = {
             disc: 'disc',
             decimal: 'decimal',
         },
-        margin: (theme, { negative }) => ({
+        margin: (theme) => ({
             auto: 'auto',
             ...theme('spacing'),
-            ...negative(theme('spacing')),
         }),
         maxHeight: {
             full: '100%',
@@ -770,10 +799,7 @@ module.exports = {
           6: '6deg',
           12: '12deg',
         },
-        space: (theme, { negative }) => ({
-          ...theme('spacing'),
-          ...negative(theme('spacing')),
-        }),
+        space: (theme) => theme('spacing'),
         stroke: {
             current: 'currentColor',
         },
@@ -793,46 +819,8 @@ module.exports = {
           left: 'left',
           'top-left': 'top left',
         },
-        transitionDelay: {
-          75: '75ms',
-          100: '100ms',
-          150: '150ms',
-          200: '200ms',
-          300: '300ms',
-          500: '500ms',
-          700: '700ms',
-          1000: '1000ms',
-        },
-        transitionDuration: {
-          DEFAULT: '150ms',
-          75: '75ms',
-          100: '100ms',
-          150: '150ms',
-          200: '200ms',
-          300: '300ms',
-          500: '500ms',
-          700: '700ms',
-          1000: '1000ms',
-        },
-        transitionProperty: {
-          none: 'none',
-          all: 'all',
-          DEFAULT: 'background-color, border-color, color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter',
-          colors: 'background-color, border-color, color, fill, stroke',
-          opacity: 'opacity',
-          shadow: 'box-shadow',
-          transform: 'transform',
-        },
-        transitionTimingFunction: {
-          DEFAULT: 'cubic-bezier(0.4, 0, 0.2, 1)',
-          linear: 'linear',
-          in: 'cubic-bezier(0.4, 0, 1, 1)',
-          out: 'cubic-bezier(0, 0, 0.2, 1)',
-          'in-out': 'cubic-bezier(0.4, 0, 0.2, 1)',
-        },
-        translate: (theme, { negative }) => ({
+        translate: (theme) => ({
           ...theme('spacing'),
-          ...negative(theme('spacing')),
           '1/2': '50%',
           '1/3': '33.333333%',
           '2/3': '66.666667%',
