@@ -20,7 +20,7 @@
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@mermaid-js/layout-elk": "^1.0.2",
+    "@mermaid-js/layout-elk": "^13.0.0",
     "@playform/compress": "^0.2.6",
     "alpinejs": "^3.17.6",
     "astro": "^7.5.2",
